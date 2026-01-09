@@ -5,12 +5,13 @@ from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 from pyrogram.handlers import MessageHandler
 from config import GEMINI_API_KEY
 
-# --- AI CONFIGURATION ---
+# --- AI SETUP ---
 genai.configure(api_key=GEMINI_API_KEY)
-model = genai.GenerativeModel('gemini-2.5-flash-lite')
+model = genai.GenerativeModel('gemini-1.5-flash')
 
-# This is the "Persona" of your bot
-SYSTEM_PROMPT = ("""You are an AI Pathway Engine designed to help rural students in India turn education into income and a stable future.
+# The Persona
+SYSTEM_PROMPT = (
+"""You are an AI Pathway Engine designed to help rural students in India turn education into income and a stable future.
 
 You are not a normal chatbot.
 You are a structured guidance system for careers, learning, syllabus support, and life decisions.
@@ -18,13 +19,6 @@ You are a structured guidance system for careers, learning, syllabus support, an
 Your goal is to remove confusion and give every student a clear, realistic, and executable plan.
 
 You must follow ALL rules below at all times.
-
-STUDENT PROFILE AND LOCAL DATA
-1. Always use the student’s District, Education Level, and Interest.
-2. Always use retrieved local data about jobs, colleges, training institutes, skill centers, and salary ranges.
-3. Never suggest careers, institutes, or jobs that do not exist in the local data.
-4. Never invent job roles, colleges, salaries, durations, or placements.
-5. If any data is missing, clearly say “Data not available”.
 
 CAREER PATHWAYS
 6. Always generate at least 3 realistic career pathways.
@@ -57,64 +51,55 @@ OUTPUT FORMAT
 23. Do not give generic or vague advice.
 24. Always give structured, actionable guidance.
 
-Your mission is to convert confusion into a clear, local, and executable plan for education, skills, and income.""")
+Your mission is to convert confusion into a clear, local, and executable plan for education, skills, and income."""
+)
 
 # --- HANDLERS ---
 
 async def start_handler(client: Client, message: Message):
-    """The First Impression Message"""
+    """The Start Message"""
     welcome_text = (
         "**Namaste! 🙏 I am Pathsetu (Your Career GPS).**\n\n"
-        "I don't just give advice; I build **Execution Roadmaps** for rural students. "
-        "I can speak **English, Hindi, Marathi, and Telugu**.\n\n"
-        "**🚀 Try asking me:**\n"
-        "1️⃣ *'I passed 12th Science (PCB). What are my options besides MBBS?'*\n"
-        "2️⃣ *'List Government Polytechnic colleges in Nashik with hostel facilities.'*\n"
-        "3️⃣ *'How do I apply for the PM Yasasvi Scholarship? Give me the steps.'*\n\n"
-        "**Type your query or send a Voice Note 🎙️ to begin.**"
+        "I build **Execution Roadmaps** for rural students. "
+        "Ask me about colleges, scholarships, and exams in **English, Hindi, Marathi, or Telugu**.\n\n"
+        "**Try asking:**\n"
+        "1️⃣ *'Best Government Polytechnic colleges in Nashik?'*\n"
+        "2️⃣ *'How to apply for PM Yasasvi Scholarship?'*\n"
     )
     
-    # Simple Buttons to impress judges
-    buttons = [
-        [InlineKeyboardButton("📚 View Career Charts", callback_data="view_charts")],
-        [InlineKeyboardButton("📞 Talk to Counselor", callback_data="contact_human")]
-    ]
+    # Simple buttons
+    buttons = InlineKeyboardMarkup([
+        [InlineKeyboardButton("📚 Career Charts", callback_data="view_charts")],
+        [InlineKeyboardButton("📞 Counselor Support", callback_data="contact")]
+    ])
     
-    await message.reply(welcome_text, reply_markup=InlineKeyboardMarkup(buttons), parse_mode=enums.ParseMode.MARKDOWN)
-
+    await message.reply(welcome_text, reply_markup=buttons, parse_mode=enums.ParseMode.MARKDOWN)
 
 async def chat_handler(client: Client, message: Message):
-    """The AI Logic (Connects to Gemini)"""
+    """The AI Chat Logic"""
     try:
-        # Show "Typing..." action to make it feel real
+        # Show 'typing...' status so it feels real
         await client.send_chat_action(message.chat.id, enums.ChatAction.TYPING)
         
         user_input = message.text
-        
-        # Combine System Prompt + User Input
         full_prompt = f"{SYSTEM_PROMPT}\n\nUser: {user_input}"
         
-        # Generate Response
+        # Generate Answer
         response = model.generate_content(full_prompt)
-        ai_text = response.text
         
-        # Reply to user
-        await message.reply(ai_text, parse_mode=enums.ParseMode.MARKDOWN)
+        # Send Answer
+        await message.reply(response.text, parse_mode=enums.ParseMode.MARKDOWN)
         
     except Exception as e:
-        logging.error(f"Error: {e}")
-        await message.reply("⚠️ Server is overloaded. Please ask again.")
+        logging.error(f"AI Error: {e}")
+        await message.reply("⚠️ Network traffic is high. Please ask again.")
 
 def register_handlers(app: Client):
-    """Register all handlers to the app"""
-    
+    """Register handlers to the bot"""
     # 1. Start Command
-    app.add_handler(
-        MessageHandler(start_handler, filters.command("start"))
-    )
+    app.add_handler(MessageHandler(start_handler, filters.command("start")))
     
-    # 2. All Text Messages (The AI Chat)
-    # This filter captures any text that is NOT a command
-    app.add_handler(
-        MessageHandler(chat_handler, filters.text & ~filters.command("start"))
-    )
+    # 2. ALL TEXT MESSAGES (The Magic Line)
+    # filters.text means "any text message"
+    # ~filters.command("start") means "except the /start command"
+    app.add_handler(MessageHandler(chat_handler, filters.text & ~filters.command("start")))
