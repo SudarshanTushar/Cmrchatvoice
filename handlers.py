@@ -3,13 +3,12 @@ from pyrogram import filters
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 from config import OWNER_ID, SUDO_USERS
 
-@app.on_message(filters.command("start"))
+# Define the start handler function
 async def start_handler(client: Client, message: Message) -> None:
     """Handle /start command"""
     
     # Check if it's a private message (DM)
     if message.chat.type.name == "PRIVATE":
-        # Attractive DM start message with buttons for "Pathsetu"
         welcome_text = (
             "Hello! 👋 **Welcome to Pathsetu.**\n\n"
             "I am here to bridge the gap between your talent and the right opportunity. "
@@ -23,7 +22,6 @@ async def start_handler(client: Client, message: Message) -> None:
             "Example: *'I am a 10th class student interested in coding. What should I do next?'*"
         )
         
-        # Create inline keyboard with buttons
         keyboard_buttons = [
             [
                 InlineKeyboardButton("📋 Help & Commands", callback_data="help_commands"),
@@ -40,44 +38,39 @@ async def start_handler(client: Client, message: Message) -> None:
         await message.reply(welcome_text, reply_markup=keyboard)
         
     else:
-        # Original group message for "Quiz Bot"
+        # Group message logic
         welcome_text = (
             "🎯 **Welcome to Collective Quiz Bot!**\n\n"
             "**Available Commands:**\n"
             "🔹 `/quiz set_name` - Start collective group quiz (Admin only)\n"
             "🔹 `/endquiz` - End active group quiz (Admin only)\n"
-            "🔹 `/time seconds` - Set question delay (Admin only)\n"
             "🔹 `/sets` - List available quiz sets\n"
             "🔹 `/cancel` - Cancel active quiz or creation\n\n"
-            "⚡ **Note:** Quiz commands require group admin permissions\n\n"
         )
         
-        # Check if user is an Admin (Sudo or Owner)
-        # Replaced 'is_sudo()' with direct check using your imported config variables
+        # Check permissions using config variables
         if message.from_user.id in SUDO_USERS or message.from_user.id == OWNER_ID:
             welcome_text += (
                 "**Admin Commands:**\n"
-                "🔸 `/new set_name` - Create new question set (main group only)\n"
+                "🔸 `/new set_name` - Create new question set\n"
                 "🔸 `/save` - Save uploaded questions\n"
-                "🔸 `/list` - List all question sets (admin)\n"
-                "🔸 `/download <set_name>` - Download question set as file\n"
-                "🔸 `/delete <set_name>` - Delete question set\n"
-                "🔸 `/qdelete` or `/qdlt` - Delete specific question from set\n"
-                "🔸 `/update` - Update specific question in set\n\n"
-            )
-            
-            welcome_text += (
-                "**Question Formats for Admins:**\n"
-                "**Format 1:** `Q) Your question? A. Option1 B. Option2 C. Option3 D. Option4 Answer: A. Option1 text`\n"
-                "**Format 2:** `Q: Your question? || A) Option1 || B) Option2 || C) Option3 || D) Option4 || Answer: A`\n\n"
+                "🔸 `/list` - List all question sets\n"
             )
 
-        welcome_text += (
-            "**Answer Methods for Users:**\n"
-            "• 📊 **Quiz Polls** - Answer using Telegram's official quiz polls\n"
-            "• ✅ **Auto-Feedback** - Instant correct/wrong indicators\n"
-            "• 📈 **Live Results** - See poll statistics in real-time\n\n"
-            "Have fun quizzing! 🚀"
-        )
-        
+        welcome_text += "\nHave fun quizzing! 🚀"
         await message.reply(welcome_text)
+
+# --- REGISTRATION FUNCTION ---
+def register_handlers(app: Client) -> None:
+    """Register all handlers with the application"""
+    
+    # Register the start command handler
+    app.add_handler(
+        pyrogram.handlers.MessageHandler(
+            start_handler,
+            filters.command("start")
+        )
+    )
+    
+    # You can add more handlers here later, e.g.:
+    # app.add_handler(MessageHandler(help_handler, filters.command("help")))
