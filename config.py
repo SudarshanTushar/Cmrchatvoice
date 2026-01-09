@@ -1,0 +1,20 @@
+# Telegram Bot Configuration
+API_ID = 24792582  # Replace with your api_id from https://my.telegram.org
+API_HASH = "d8fe9f718fd1ef56a8c4bfd2a9d37bda"  # Replace with your api_hash from https://my.telegram.org
+BOT_TOKEN = "8375878190:AAGv2wQqVbwclC6P1hUdfyk8WXQKJw20Ubg"  # Replace with your bot token from @BotFather
+
+# MongoDB Configuration
+MONGO_URI = "mongodb+srv://omkarwaghmare584:7XMZR6TqVjjlE3jL@cluster0.ucjntlp.mongodb.net/?retryWrites=true&w=majority"  # Replace with your MongoDB URI (e.g., MongoDB Atlas URI)
+
+# Bot Owner Configuration
+OWNER_ID = 7270586905  # Replace with your Telegram user ID
+SUDO_USERS = [2047173815,6196308474,7949541396,7908848946]  # Add more user IDs here if needed (comma-separated)
+
+# Main Quiz Management Group (only this group can create new quiz sets)
+MAIN_QUIZ_GROUP_ID = -1002990917857  # Replace with your main quiz management group chat ID
+
+# Database Name
+DB_NAME = "quizbot"
+
+# Gemini AI Configuration
+GEMINI_API_KEY = "AIzaSyAMI6wXdKU6i1IH_F3tEWWiif9id8QoOxM"  # Get from https://makersuite.google.com/app/apikey
