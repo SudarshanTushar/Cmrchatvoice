@@ -4,7 +4,8 @@ API_HASH = "d8fe9f718fd1ef56a8c4bfd2a9d37bda"  # Replace with your api_hash from
 BOT_TOKEN = "8408461830:AAHJWbvFO2mnSVDWWjX_BiVAbR1a-QRoIBs"  # Replace with your bot token from @BotFather
 
 # MongoDB Configuration
-MONGO_URI = "mongodb+srv://omkarwaghmare584:7XMZR6TqVjjlE3jL@cluster0.ucjntlp.mongodb.net/?retryWrites=true&w=majority"  # Replace with your MongoDB URI (e.g., MongoDB Atlas URI)
+MONGO_URI = "mongodb+srv://tushar:9096878198@cmrchatbot.qgtd2le.mongodb.net/?appName=cmrchatbot"
+# "mongodb+srv://omkarwaghmare584:7XMZR6TqVjjlE3jL@cluster0.ucjntlp.mongodb.net/?retryWrites=true&w=majority"  # Replace with your MongoDB URI (e.g., MongoDB Atlas URI)
 
 # Bot Owner Configuration
 OWNER_ID = 5072409665  # Replace with your Telegram user ID
