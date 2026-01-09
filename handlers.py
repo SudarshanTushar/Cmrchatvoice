@@ -7,7 +7,7 @@ from config import GEMINI_API_KEY
 
 # --- AI CONFIGURATION ---
 genai.configure(api_key=GEMINI_API_KEY)
-model = genai.GenerativeModel('gemini-1.5-flash')
+model = genai.GenerativeModel('gemini-2.5-flash-lite')
 
 # This is the "Persona" of your bot
 SYSTEM_PROMPT = (
