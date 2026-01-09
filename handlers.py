@@ -1,6 +1,7 @@
 from pyrogram.client import Client
 from pyrogram import filters
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
+from pyrogram.handlers import MessageHandler
 from config import OWNER_ID, SUDO_USERS
 
 # Define the start handler function
@@ -66,7 +67,7 @@ def register_handlers(app: Client) -> None:
     
     # Register the start command handler
     app.add_handler(
-        pyrogram.handlers.MessageHandler(
+        MessageHandler(  # <--- Use MessageHandler directly, NOT pyrogram.handlers.MessageHandler
             start_handler,
             filters.command("start")
         )
