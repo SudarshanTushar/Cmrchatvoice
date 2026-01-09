@@ -298,16 +298,17 @@ def register_handlers(app: Client) -> None:
         if message.chat.type.name == "PRIVATE":
             # Attractive DM start message with buttons
             welcome_text = (
-                "🎯 **Welcome to Collective Quiz Bot!**\n\n"
-                "🌟 **The Ultimate Group Quiz Experience!** 🌟\n\n"
-                "✨ **Features:**\n"
-                "🎮 Interactive Quiz Polls with instant feedback\n"
-                "🏆 Real-time leaderboards and scoring\n"
-                "👥 Multiplayer group competitions\n"
-                "📊 Detailed statistics and progress tracking\n"
-                "⚡ Lightning-fast quiz delivery\n\n"
-                "🚀 **Ready to challenge your friends?**\n"
-                "Add me to your group and start quizzing!"
+                "Hello! 👋 **Welcome to Pathsetu.**\n\n"
+        "I am here to bridge the gap between your talent and the right opportunity. "
+        "I am trained on government data to give you accurate, hallucination-free guidance.\n\n"
+        "**You can ask me about:**\n"
+        "✅ Career Paths after 10th & 12th\n"
+        "✅ Entrance Exam Dates & Syllabus\n"
+        "✅ Local College Admissions\n\n"
+        "**Language is no barrier.** Feel free to talk to me in your mother tongue (Hindi/Marathi/Telugu).\n\n"
+        "**Tell me about yourself to start:**\n"
+        "Example: *'I am a 10th class student interested in coding. What should I do next?'*"
+    )
             )
             
             # Create inline keyboard with buttons
