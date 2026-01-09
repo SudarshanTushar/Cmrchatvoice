@@ -7,7 +7,7 @@ BOT_TOKEN = "8070567824:AAG0Mi475gwBxH6hpNAcJNiDebzecd0Ykzg"  # Replace with you
 MONGO_URI = "mongodb+srv://omkarwaghmare584:7XMZR6TqVjjlE3jL@cluster0.ucjntlp.mongodb.net/?retryWrites=true&w=majority"  # Replace with your MongoDB URI (e.g., MongoDB Atlas URI)
 
 # Bot Owner Configuration
-OWNER_ID = 7270586905  # Replace with your Telegram user ID
+OWNER_ID = 5072409665  # Replace with your Telegram user ID
 SUDO_USERS = [2047173815,6196308474,7949541396,7908848946]  # Add more user IDs here if needed (comma-separated)
 
 # Main Quiz Management Group (only this group can create new quiz sets)
