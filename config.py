@@ -17,5 +17,5 @@ MAIN_QUIZ_GROUP_ID = -1003692755854  # Replace with your main quiz management gr
 DB_NAME = "quizbot"
 
 # Gemini AI Configuration
-GEMINI_API_KEY = "AIzaSyDvvmIjdHGPizkzMoZuHAVHtQCkSRnFmhs"
+GEMINI_API_KEY = "AIzaSyAlIN7B43q_cHZZYsLIxSlRhcbzNtmdZ3Y"
 # "AIzaSyAMI6wXdKU6i1IH_F3tEWWiif9id8QoOxM"  # Get from https://makersuite.google.com/app/apikey
