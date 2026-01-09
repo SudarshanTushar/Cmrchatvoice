@@ -220,7 +220,7 @@ recent_requests = {}
 
 async def handle_ai_request(user_input: str, user_id: int, context: Optional[str] = None) -> str:
     """
-    Handle AI request with permission checking and duplicate prevention
+    Handle AI request for ALL users (Permission check removed)
     
     Args:
         user_input: User's message
@@ -228,11 +228,10 @@ async def handle_ai_request(user_input: str, user_id: int, context: Optional[str
         context: Optional context
         
     Returns:
-        AI response or permission error
+        AI response
     """
-    # Check if user has permission (owner or sudo users only)
-    if user_id not in [OWNER_ID] + SUDO_USERS:
-        return "❌ AI Assistant access is restricted to authorized users only."
+    # [DELETED] Permission check block was here. 
+    # Now all user_ids are allowed.
     
     # Create request key for deduplication
     request_key = f"{user_id}:{hash(user_input)}"
