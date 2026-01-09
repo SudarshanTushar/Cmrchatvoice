@@ -3,13 +3,14 @@ from pyrogram import Client
 from config import API_ID, API_HASH, BOT_TOKEN
 from handlers import register_handlers
 
-# Logging
+# Configure Logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 def main():
     logger.info("🚀 Starting Pathsetu Bot...")
     
+    # Initialize Bot
     app = Client(
         "pathsetu_bot",
         api_id=API_ID,
@@ -18,10 +19,10 @@ def main():
         in_memory=True
     )
     
-    # Register the logic
+    # Load Handlers
     register_handlers(app)
     
-    # Run it
+    # Start Bot
     logger.info("✅ Bot is Online!")
     app.run()
 
