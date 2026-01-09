@@ -308,7 +308,6 @@ def register_handlers(app: Client) -> None:
         "**Language is no barrier.** Feel free to talk to me in your mother tongue (Hindi/Marathi/Telugu).\n\n"
         "**Tell me about yourself to start:**\n"
         "Example: *'I am a 10th class student interested in coding. What should I do next?'*"
-    )
             )
             
             # Create inline keyboard with buttons
