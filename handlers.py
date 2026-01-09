@@ -75,7 +75,7 @@ Your purpose is to act like a smart mentor that remembers the student, understan
 # Note: Changing to 'gemini-1.5-flash' for stability. 
 # You can change this to 'gemini-2.0-flash' if you have access to the preview.
 model = genai.GenerativeModel(
-    model_name='gemini-2.5-flash-lite',
+    model_name='gemini-1.5-flash',
     system_instruction=SYSTEM_PROMPT
 )
 
