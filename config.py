@@ -8,5 +8,5 @@ MONGO_URI = "mongodb+srv://tushar:9096878198@cmrchatbot.qgtd2le.mongodb.net/?app
 # "mongodb+srv://omkarwaghmare584:7XMZR6TqVjjlE3jL@cluster0.ucjntlp.mongodb.net/?retryWrites=true&w=majority"  # Replace with your MongoDB URI (e.g., MongoDB Atlas URI)
 
 # Gemini AI Configuration
-GEMINI_API_KEY = "AIzaSyCKjdveVn4L1OBt9A4urnQtulBpnsak29Y"
+GEMINI_API_KEY = "AIzaSyAFH_4b0i7laUYDPYjhNVvQY3llhoCDs1w"
 # "AIzaSyAMI6wXdKU6i1IH_F3tEWWiif9id8QoOxM"  # Get from https://makersuite.google.com/app/apikey
