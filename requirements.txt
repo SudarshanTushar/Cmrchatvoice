@@ -1,12 +1,30 @@
+pyrogram
+tgcrypto
+google-generativeai
+python-dotenv
+motor
+pymongo
+certifi
+
+
+
+
 # Core Telegram Bot Framework
-pyrogram>=2.0.0
-tgcrypto>=1.2.5
+
+
+
+
+
+
+
+
+#pyrogram>=2.0.0
+#tgcrypto>=1.2.5
 
 # Database Dependencies
-pymongo>=4.0.0
-motor>=3.0.0
-dnspython>=2.0.0
+#pymongo>=4.0.0
+#motor>=3.0.0
+#dnspython>=2.0.0
 
 #ai gemeni 
-google-generativeai>=0.8.3
 # google-generativeai
