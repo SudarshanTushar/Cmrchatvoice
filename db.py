@@ -1,7 +1,7 @@
 """
 Database module for Quiz Bot
 Handles MongoDB connection and collections (both sync and async)
-"""
+
 
 from pymongo import MongoClient
 from pymongo.errors import ConnectionFailure
