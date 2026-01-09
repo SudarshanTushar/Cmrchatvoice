@@ -1,8 +1,11 @@
+import certifi  # <--- IMPORT THIS
 from motor.motor_asyncio import AsyncIOMotorClient
 from config import MONGO_URI
 
-# Connect to MongoDB
-client = AsyncIOMotorClient(MONGO_URI)
+# Connect to MongoDB with the correct SSL Certificate
+# tlsCAFile=certifi.where() fixes the SSL Handshake error
+client = AsyncIOMotorClient(MONGO_URI, tlsCAFile=certifi.where())
+
 db = client["career_gps_bot"]
 collection = db["user_history"]
 
@@ -15,7 +18,6 @@ async def get_history(user_id):
 
 async def add_history(user_id, user_text, model_text):
     """Append the latest exchange to the database"""
-    # Format matches what Gemini expects: {'role': 'user', 'parts': ['text']}
     new_entries = [
         {"role": "user", "parts": [user_text]},
         {"role": "model", "parts": [model_text]}
